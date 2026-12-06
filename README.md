@@ -38,7 +38,7 @@ Aplikasi web manajemen tugas mahasiswa yang menerapkan komunikasi **HTTP REST AP
 ## Struktur Proyek
 
 ```text
-tugas11-manajemen-tugas/
+aplikasi-manajemen-tugas/
 ├── backend/
 │   ├── package.json       # Konfigurasi & dependensi Node.js (Express, CORS)
 │   ├── server.js          # Server HTTP REST API (Port 5000)
