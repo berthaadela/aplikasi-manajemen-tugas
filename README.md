@@ -4,7 +4,7 @@ Aplikasi web manajemen tugas mahasiswa yang menerapkan komunikasi **HTTP REST AP
 
 ---
 
-## Anggota Kelompok — Cutiepaatotie (IF-12-01)
+## Anggota Kelompok — Cutiepatootie (IF-12-01)
 
 | Nama                       | NIM          | Peran / Kontribusi                                                       |
 |----------------------------|--------------|--------------------------------------------------------------------------|
@@ -48,3 +48,10 @@ tugas11-manajemen-tugas/
 │   ├── style.css          # Styling sesuai palet warna & tipografi
 │   └── app.js             # Logika client & komunikasi HTTP (Fetch API)
 └── README.md              # Dokumentasi proyek
+```
+---
+
+## Menjalankan secara lokal (HTTP):
+
+Terminal 1 (Back-End): cd backend && npm install && npm start (berjalan pada http://localhost:5000).
+Terminal 2 (Front-End): cd frontend && npx serve -l 3000 atau python3 -m http.server 3000 (berjalan pada http://localhost:3000).
