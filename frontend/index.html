@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Tugas Kuliah - Cutiepaatotie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <h2>TaskCloud</h2>
+        <span>Kelompok Cutiepaatotie</span>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-page="dashboard">Dashboard</button>
+        <button class="nav-item" data-page="mahasiswa">Mahasiswa</button>
+        <button class="nav-item" data-page="matakuliah">Mata Kuliah</button>
+        <button class="nav-item" data-page="tugas">Daftar Tugas</button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <!-- Navbar -->
+      <header class="navbar">
+        <h1 id="page-title">Dashboard</h1>
+        <span class="http-badge" id="http-status">HTTP API: Connecting...</span>
+      </header>
+
+      <!-- Feedback Element: Success Message -->
+      <div id="success-toast" class="toast hidden"></div>
+
+      <main class="content">
+        <!-- Page 1: Dashboard -->
+        <section id="page-dashboard" class="page active">
+          <div class="cards-grid">
+            <div class="card">
+              <p>Total Mahasiswa</p>
+              <h3 id="stat-mahasiswa">0</h3>
+            </div>
+            <div class="card">
+              <p>Total Mata Kuliah</p>
+              <h3 id="stat-matakuliah">0</h3>
+            </div>
+            <div class="card">
+              <p>Tugas Selesai</p>
+              <h3 id="stat-selesai">0</h3>
+            </div>
+            <div class="card">
+              <p>Tugas Belum Selesai</p>
+              <h3 id="stat-belum">0</h3>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page 2: Mahasiswa -->
+        <section id="page-mahasiswa" class="page">
+          <div class="toolbar">
+            <input type="text" id="search-mahasiswa" class="input-field" placeholder="Cari NIM atau Nama Mahasiswa..." />
+            <button class="btn-primary" onclick="openModal('mahasiswa')">+ Tambah Mahasiswa</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>NIM</th>
+                  <th>Nama</th>
+                  <th>Kelas</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-mahasiswa"></tbody>
+            </table>
+            <div id="empty-mahasiswa" class="empty-state hidden">Belum ada data mahasiswa.</div>
+          </div>
+        </section>
+
+        <!-- Page 3: Mata Kuliah -->
+        <section id="page-matakuliah" class="page">
+          <div class="toolbar">
+            <input type="text" id="search-matakuliah" class="input-field" placeholder="Cari Kode atau Mata Kuliah..." />
+            <button class="btn-primary" onclick="openModal('matakuliah')">+ Tambah Mata Kuliah</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Nama Mata Kuliah</th>
+                  <th>SKS</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-matakuliah"></tbody>
+            </table>
+            <div id="empty-matakuliah" class="empty-state hidden">Belum ada data mata kuliah.</div>
+          </div>
+        </section>
+
+        <!-- Page 4: Daftar Tugas -->
+        <section id="page-tugas" class="page">
+          <div class="toolbar">
+            <input type="text" id="search-tugas" class="input-field" placeholder="Cari judul tugas..." />
+            <select id="filter-matakuliah" class="input-field" onchange="loadTugas()">
+              <option value="all">Semua Mata Kuliah</option>
+            </select>
+            <button class="btn-primary" onclick="openModal('tugas')">+ Tambah Tugas</button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Judul Tugas</th>
+                  <th>Mata Kuliah</th>
+                  <th>Mahasiswa</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-tugas"></tbody>
+            </table>
+            <div id="empty-tugas" class="empty-state hidden">Tidak ada daftar tugas yang sesuai.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Element: Modal Dialog -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 id="modal-title">Form Data</h3>
+      <form id="modal-form"></form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
