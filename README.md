@@ -54,4 +54,5 @@ tugas11-manajemen-tugas/
 ## Menjalankan secara lokal (HTTP):
 
 Terminal 1 (Back-End): cd backend && npm install && npm start (berjalan pada http://localhost:5000).
+
 Terminal 2 (Front-End): cd frontend && npx serve -l 3000 atau python3 -m http.server 3000 (berjalan pada http://localhost:3000).
