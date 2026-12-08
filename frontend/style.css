@@ -261,3 +261,115 @@ td {
 .hidden {
   display: none !important;
 }
+
+/* --- Styling Halaman Profil Anggota --- */
+.group-banner {
+  background: linear-gradient(135deg, var(--main-color), #377679);
+  color: #FFFFFF;
+  padding: 24px 28px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgba(75, 150, 153, 0.2);
+}
+
+.group-banner h2 {
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+}
+
+.group-banner p {
+  font-size: 0.9rem;
+  opacity: 0.92;
+}
+
+.group-tag {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.profile-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  border-top: 5px solid var(--main-color);
+  box-shadow: 0 2px 8px rgba(38, 55, 70, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(38, 55, 70, 0.12);
+}
+
+.avatar-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  color: var(--main-color);
+  border: 2px solid var(--main-color);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.profile-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+  color: var(--text-color);
+}
+
+.nim-badge {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.profile-class {
+  font-size: 0.85rem;
+  color: #64748B;
+  margin-bottom: 14px;
+}
+
+.role-box {
+  width: 100%;
+  background-color: var(--bg-color);
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.role-box strong {
+  color: var(--main-color);
+}
