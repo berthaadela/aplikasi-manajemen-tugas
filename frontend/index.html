@@ -22,6 +22,7 @@
         <button class="nav-item" data-page="mahasiswa">Mahasiswa</button>
         <button class="nav-item" data-page="matakuliah">Mata Kuliah</button>
         <button class="nav-item" data-page="tugas">Daftar Tugas</button>
+        <button class="nav-item" data-page="profil">Profil Anggota</button>
       </nav>
     </aside>
 
@@ -42,11 +43,11 @@
           <div class="cards-grid">
             <div class="card">
               <p>Total Mahasiswa</p>
-              <h3 id="stat-mahasiswa">0</h3>
+              <h3 id="stat-mahasiswa">4</h3>
             </div>
             <div class="card">
               <p>Total Mata Kuliah</p>
-              <h3 id="stat-matakuliah">0</h3>
+              <h3 id="stat-matakuliah">2</h3>
             </div>
             <div class="card">
               <p>Tugas Selesai</p>
@@ -54,7 +55,7 @@
             </div>
             <div class="card">
               <p>Tugas Belum Selesai</p>
-              <h3 id="stat-belum">0</h3>
+              <h3 id="stat-belum">1</h3>
             </div>
           </div>
         </section>
@@ -127,6 +128,67 @@
               <tbody id="tbody-tugas"></tbody>
             </table>
             <div id="empty-tugas" class="empty-state hidden">Tidak ada daftar tugas yang sesuai.</div>
+          </div>
+        </section>
+
+        <!-- Page 5: Profil Anggota Kelompok -->
+        <section id="page-profil" class="page">
+          <div class="group-banner">
+            <div>
+              <h2>Kelompok Cutiepatootie</h2>
+              <p>Program Studi S1 Teknik Informatika — Kelas IF-12-01 | Telkom University Purwokerto</p>
+            </div>
+            <span class="group-tag">Komputasi Awan & Terdistribusi</span>
+          </div>
+
+          <div class="profile-grid">
+            <!-- Anggota 1 -->
+            <div class="profile-card">
+              <div class="avatar-circle">BA</div>
+              <h3>Bertha Adela</h3>
+              <span class="nim-badge">NIM: 103112400041</span>
+              <p class="profile-class">Kelas IF-12-01</p>
+              <div class="role-box">
+                <strong>Kontribusi:</strong>
+                <span>Pengembangan Front-End, Back-End (HTTP API), & Deployment</span>
+              </div>
+            </div>
+
+            <!-- Anggota 2 -->
+            <div class="profile-card">
+              <div class="avatar-circle">JM</div>
+              <h3>Jesika Metania Rahma A</h3>
+              <span class="nim-badge">NIM: 103112400080</span>
+              <p class="profile-class">Kelas IF-12-01</p>
+              <div class="role-box">
+                <strong>Kontribusi:</strong>
+                <span>Perancangan UI/UX & High-Level Fidelity Wireframe</span>
+              </div>
+            </div>
+
+            <!-- Anggota 3 -->
+            <div class="profile-card">
+              <div class="avatar-circle">AW</div>
+              <h3>Anggun Wahyu Widiyana</h3>
+              <span class="nim-badge">NIM: 103112480280</span>
+              <p class="profile-class">Kelas IF-12-01</p>
+              <div class="role-box">
+                <strong>Kontribusi:</strong>
+                <span>Implementasi Cloud IaaS (AWS EC2), Linux, & Bash Script</span>
+              </div>
+            </div>
+
+            <!-- Anggota 4 -->
+            <div class="profile-card">
+              <div class="avatar-circle">AA</div>
+              <h3>Anastasia Adinda N.I</h3>
+              <span class="nim-badge">NIM: 103112400085</span>
+              <p class="profile-class">Kelas IF-12-01</p>
+              <div class="role-box">
+                <strong>Kontribusi:</strong>
+                <span>Analisis Arsitektur Cloud & Identifikasi Permasalahan Sistem</span>
+              </div>
+            </div>
           </div>
         </section>
       </main>
