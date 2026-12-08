@@ -270,10 +270,40 @@ document.getElementById('search-tugas').addEventListener('input', renderTugas);
 
 async function refreshAll() {
   await checkHttpConnection();
-  await loadDashboard();
-  await loadMahasiswa();
-  await loadMataKuliah();
-  await loadTugas();
+  try {
+    await loadDashboard();
+    await loadMahasiswa();
+    await loadMataKuliah();
+    await loadTugas();
+  } catch {
+    // Fallback data lokal saat Front-End dideploy tanpa Back-End aktif
+    if (cacheMahasiswa.length === 0) {
+      cacheMahasiswa = [
+        { id: 1, nim: '103112400041', nama: 'Bertha Adela', kelas: 'IF-12-01' },
+        { id: 2, nim: '103112400080', nama: 'Jesika Metania Rahma A', kelas: 'IF-12-01' },
+        { id: 3, nim: '103112480280', nama: 'Anggun Wahyu Widiyana', kelas: 'IF-12-01' },
+        { id: 4, nim: '103112400085', nama: 'Anastasia Adinda N.I', kelas: 'IF-12-01' }
+      ];
+      cacheMataKuliah = [
+        { id: 1, kode: 'CAK3EAB3', nama: 'Komputasi Awan dan Terdistribusi', sks: 3 },
+        { id: 2, kode: 'CAK3DAB3', nama: 'Rekayasa Perangkat Lunak', sks: 3 }
+      ];
+      cacheTugas = [
+        {
+          id: 1,
+          judul: 'Tugas 11 - Arsitektur Komputasi Awan (IaaS)',
+          mataKuliahId: 1,
+          mataKuliahNama: 'Komputasi Awan dan Terdistribusi',
+          mahasiswaNama: 'Bertha Adela',
+          deadline: '2026-12-10',
+          status: 'Proses'
+        }
+      ];
+      renderMahasiswa();
+      renderMataKuliah();
+      renderTugas();
+    }
+  }
 }
 
 refreshAll();
